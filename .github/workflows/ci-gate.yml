@@ -1,0 +1,17 @@
+name: XCM CI Gate
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  # Capability gate over the chains Spektr's XCM transfers target, plus the
+  # static scanner over the repo. Action: ImBeasting/xcm-capability-checker.
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ImBeasting/xcm-capability-checker@v1.0.0
+        with:
+          chains: Polkadot Kusama Hydration AssetHubPolkadot BifrostPolkadot Acala Karura
+          run-scanner: 'true'
